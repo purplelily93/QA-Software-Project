@@ -1,0 +1,35 @@
+Project Two Testing Techniques Explanation
+
+This submission intentionally connects the testing techniques to the code so the relationship is visible for grading.
+
+1. Black-box / specification-based testing
+The rubric gives the required business rules for each object and service. Because the tests are written from those published rules rather than from hidden internal behavior, the main test approach is black-box testing. Examples include:
+- ContactTest verifies that contact IDs over 10 characters fail, phone numbers that are not exactly 10 digits fail, and addresses over 30 characters fail.
+- TaskTest verifies that task IDs over 10 characters, task names over 20 characters, and descriptions over 50 characters fail.
+- AppointmentTest verifies that appointment IDs over 10 characters fail, dates in the past fail, and descriptions over 50 characters fail.
+- The service tests verify add, delete, and update behavior using the required service operations from the rubric.
+
+2. White-box testing
+Some tests also support white-box testing because they are intentionally associated with specific branches and validation paths in the code. For example:
+- Duplicate-ID tests drive the containsKey() branch in the service add methods.
+- Missing-ID update/delete tests drive the "not found" branches in the helper methods or delete methods.
+- Setter validation tests show that the same validation logic is applied after object creation, not just during construction.
+- The Appointment defensive-copy test checks a specific implementation detail that protects internal object state.
+
+3. Equivalence partitioning
+Equivalence partitioning is used by dividing inputs into valid and invalid groups and selecting representative values from each group. Examples include:
+- Contact description-style fields use valid partitions such as names up to 10 characters and invalid partitions above 10 characters.
+- Task description fields use valid values of 50 characters or less and invalid values above 50 characters.
+- Appointment dates use a valid partition of future dates and an invalid partition of past dates.
+- Phone numbers use a valid partition of exactly 10 digits and invalid partitions such as null, too short, too long, or nonnumeric values.
+
+4. Boundary value analysis
+Boundary tests are included because many rubric rules are maximum lengths. Examples include:
+- Contact ID: 10 valid, 11 invalid
+- First/last name: 10 valid, 11 invalid
+- Address: 30 valid, 31 invalid
+- Task name: 20 valid, 21 invalid
+- Description fields: 50 valid, 51 invalid
+
+Overall association to the code
+The comments inside the JUnit files now explain which requirement each test covers and what part of the code is being exercised. This makes it easier to show that the selected testing techniques were not only discussed conceptually, but were also applied directly to the Contact, Task, Appointment, and related service classes.
